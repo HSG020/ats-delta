@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="obsidian" data-perspective="geek">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <title>ATS/DELTA · 全球直投招聘与技术栈实时情报终端</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <a class="brand" href="#top" aria-label="ATS/DELTA 首页">
+        <svg class="brand-mark" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M8 1.5L14.5 13.5H1.5L8 1.5Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M8 6.2L11 11.6H5L8 6.2Z" fill="var(--accent)"/>
+        </svg>
+        <span class="brand-name">ATS/DELTA</span>
+      </a>
+      <span class="topbar-divider" aria-hidden="true"></span>
+      <span class="topbar-meta" id="topbar-meta">1,358 企业 · 168,753 在招情报</span>
+    </div>
+
+    <div class="topbar-right">
+      <div class="segmented" role="group" aria-label="视角切换" id="perspective-toggle">
+        <button type="button" class="seg-btn is-active" data-perspective="geek" aria-pressed="true">极客情报</button>
+        <button type="button" class="seg-btn" data-perspective="boss" aria-pressed="false">老板示范</button>
+      </div>
+
+      <div class="segmented" role="group" aria-label="视觉主题切换" id="theme-toggle">
+        <button type="button" class="seg-btn is-active" data-theme="obsidian" aria-pressed="true">黑曜石</button>
+        <button type="button" class="seg-btn" data-theme="paper" aria-pressed="false">宣纸</button>
+      </div>
+
+      <button type="button" class="tool-btn" id="open-xcard-btn">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect x="1.5" y="3" width="13" height="10" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M4.5 10L6.8 7.6L8.8 9.4L11.5 6.4" stroke="currentColor" stroke-width="1.4"/>
+        </svg>
+        <span>16:9 图卡</span>
+      </button>
+
+      <button type="button" class="tool-btn tool-btn-primary" id="open-ammo-btn">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M5.5 4.5L2 8L5.5 11.5M10.5 4.5L14 8L10.5 11.5M9 2.5L7 13.5" stroke="currentColor" stroke-width="1.4"/>
+        </svg>
+        <span>接入弹药</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="shell">
+    <!-- Boss / Executive Transformation Showcase (collapsed in geek mode, smoothly revealed in boss mode) -->
+    <section class="exec-band" id="exec-band" aria-hidden="true">
+      <div class="exec-band-inner">
+        <div class="exec-lead">
+          <h2>把两份原始 Excel 表格，2 小时做成精密决断驾驶舱</h2>
+          <p>这套终端直接运行在原始只读数据库之上。同样的方法论，可将贵司的销售台账、供应链库存或竞品招聘表自动清洗、折算汇率、剔除敏感信息并交付为随时可查的网页看板与汇报图卡。</p>
+        </div>
+        <div class="exec-pipeline">
+          <div class="exec-step">
+            <span class="exec-step-tag">输入层</span>
+            <strong>4,554 家杂乱线索与原始表</strong>
+            <span class="exec-step-desc">多源格式不一、币种混杂、重复与无效记录共存</span>
+          </div>
+          <div class="exec-step">
+            <span class="exec-step-tag">自动管线</span>
+            <strong>零代理清洗 · 汇率折算 · PII 脱敏</strong>
+            <span class="exec-step-desc">本轮 123 秒全量入库，$0 代理费，0 邮箱泄露</span>
+          </div>
+          <div class="exec-step">
+            <span class="exec-step-tag">老板交付</span>
+            <strong>交互驾驶舱 + 16:9 汇报图卡</strong>
+            <span class="exec-step-desc">同构引擎企业定制交付，参考起点 ¥6,800 起</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Masthead Title Row -->
+    <section class="masthead">
+      <div class="masthead-main">
+        <h1 id="main-title">全球直投招聘与技术栈脉搏</h1>
+        <p class="masthead-sub" id="main-subtitle">直连 Greenhouse、SmartRecruiters、Lever 与 Ashby 官方公开 JSON 端点，实时聚合技术栈渗透、透明美元年薪与 B2B 采购意图信号。</p>
+      </div>
+      <div class="masthead-meta" id="masthead-meta">
+        <div>数据快照 <span class="mono" id="snapshot-date">2026-12-25</span></div>
+        <div>采集成本 <span class="mono accent-text">$0 代理</span> · 邮箱 PII <span class="mono ok-text" id="pii-check">0 泄露</span></div>
+      </div>
+    </section>
+
+    <!-- 4-Column Full-Width Hairline KPI Strip -->
+    <section class="kpi-strip" id="kpi-strip" aria-label="核心指标总览">
+      <div class="kpi-cell">
+        <div class="kpi-label">验通在招企业</div>
+        <div class="kpi-value" id="kpi-companies">1,358</div>
+        <div class="kpi-detail" id="kpi-companies-sub">线索池 4,554 家 · 热档 151 家</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">直投有效在招岗位</div>
+        <div class="kpi-value" id="kpi-jobs">168,753</div>
+        <div class="kpi-detail" id="kpi-jobs-sub">支持远程 8,260 条 (17.0%)</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">透明美元折算年薪</div>
+        <div class="kpi-value" id="kpi-salary">14,434</div>
+        <div class="kpi-detail" id="kpi-salary-sub">中位 $176.5K · ≥$200K 占 7,785 条</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">B2B 采购触发意图</div>
+        <div class="kpi-value" id="kpi-intent">1,821</div>
+        <div class="kpi-detail" id="kpi-intent-sub">AI 基建 1,098 · 合规 656 · 安全 119</div>
+      </div>
+    </section>
+
+    <!-- Headline Contrarian Visual Insights Gallery -->
+    <section class="insights-grid" aria-label="反共识数据洞察画廊">
+      <!-- Column 1: Contrarian Head-to-Head Showdown -->
+      <div class="grid-panel panel-showdown">
+        <div class="panel-head">
+          <h2>反共识技术栈对决</h2>
+          <span class="panel-note">点击任意信号联动筛查下表</span>
+        </div>
+        <div class="showdown-list" id="showdown-list"></div>
+        <div class="spotlight-strip" id="spotlight-strip"></div>
+      </div>
+
+      <!-- Column 2: Top 25 Tech Penetration Matrix -->
+      <div class="grid-panel panel-top25">
+        <div class="panel-head">
+          <h2>Top 25 跨公司渗透排行</h2>
+          <div class="mini-tabs" id="tech-cat-tabs" role="group" aria-label="技术分类筛选">
+            <button type="button" class="mini-tab is-active" data-cat="all">全部</button>
+            <button type="button" class="mini-tab" data-cat="ai">AI</button>
+            <button type="button" class="mini-tab" data-cat="lang">语言</button>
+            <button type="button" class="mini-tab" data-cat="data">数据</button>
+            <button type="button" class="mini-tab" data-cat="infra">基建</button>
+          </div>
+        </div>
+        <div class="top25-bars" id="top25-bars"></div>
+      </div>
+
+      <!-- Column 3: Market Structure (Salary Histogram, ATS Share, B2B Intent) -->
+      <div class="grid-panel panel-structure">
+        <div class="struct-block">
+          <div class="panel-head">
+            <h2>美元年薪天花板分布</h2>
+            <span class="panel-note mono" id="sal-percentiles">P50 $176.5K · P90 $295.5K</span>
+          </div>
+          <div class="hist-wrap" id="salary-histogram"></div>
+        </div>
+
+        <div class="struct-block">
+          <div class="panel-head">
+            <h2>四大 ATS 平台份额</h2>
+            <span class="panel-note">点击过滤平台</span>
+          </div>
+          <div class="ats-stack-bar" id="ats-stack-bar"></div>
+          <div class="ats-list" id="ats-list"></div>
+        </div>
+
+        <div class="struct-block struct-block-last">
+          <div class="panel-head">
+            <h2>采购触发意图分布</h2>
+            <span class="panel-note">点击锁定买家</span>
+          </div>
+          <div class="intent-list" id="intent-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instant Explorer Workspace -->
+    <section class="explorer" id="explorer" aria-label="全库企业与岗位检索工作台">
+      <div class="explorer-bar">
+        <div class="view-tabs" role="tablist" aria-label="视图切换" id="view-tabs">
+          <button type="button" role="tab" class="view-tab is-active" data-view="companies" aria-selected="true">
+            企业脉搏索引 <span class="tab-count" id="count-companies">1,358</span>
+          </button>
+          <button type="button" role="tab" class="view-tab" data-view="roles" aria-selected="false">
+            高薪与触发样本 <span class="tab-count" id="count-roles">120</span>
+          </button>
+          <button type="button" role="tab" class="view-tab" data-view="matrix" aria-selected="false">
+            技术渗透矩阵 <span class="tab-count">24×12</span>
+          </button>
+        </div>
+
+        <div class="explorer-controls">
+          <div class="search-box">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M10.7 10.7L14 14" stroke="currentColor" stroke-width="1.4"/>
+            </svg>
+            <input type="search" id="search-input" placeholder="搜索企业、Slug、岗位、技术栈或城市..." autocomplete="off" spellcheck="false" aria-label="关键词检索">
+            <kbd class="search-kbd" id="search-kbd" aria-hidden="true">/</kbd>
+          </div>
+
+          <select id="ats-select" class="ctrl-select" aria-label="按 ATS 平台筛选">
+            <option value="all">全部 ATS 平台</option>
+            <option value="greenhouse">Greenhouse</option>
+            <option value="smartrecruiters">SmartRecruiters</option>
+            <option value="lever">Lever</option>
+            <option value="ashby">Ashby</option>
+          </select>
+
+          <select id="sort-select" class="ctrl-select" aria-label="排序方式"></select>
+        </div>
+      </div>
+
+      <div class="filter-rail">
+        <div class="toggle-group" id="quick-toggles">
+          <button type="button" class="chip-toggle" data-flag="remote" aria-pressed="false">远程岗位</button>
+          <button type="button" class="chip-toggle" data-flag="highsal" aria-pressed="false">高薪 ≥$200K</button>
+          <button type="button" class="chip-toggle" data-flag="intent" aria-pressed="false">采购意图触发</button>
+          <button type="button" class="chip-toggle" data-flag="delta" aria-pressed="false">技术栈新增</button>
+        </div>
+
+        <span class="rail-sep" aria-hidden="true"></span>
+
+        <div class="tech-chips" id="tech-chips" role="group" aria-label="热门技术栈快捷筛选"></div>
+
+        <div class="filter-status">
+          <span id="filter-summary" class="mono">1,358 家企业 · 168,753 条在招</span>
+          <button type="button" class="reset-link" id="reset-filters" hidden>重置筛选</button>
+        </div>
+      </div>
+
+      <!-- Active View Containers -->
+      <div class="table-viewport" id="view-companies">
+        <table class="data-table" id="companies-table">
+          <thead>
+            <tr>
+              <th class="col-company">企业 / ATS Slug</th>
+              <th class="col-ats">平台</th>
+              <th class="col-num">在招岗数</th>
+              <th class="col-num">远程占比</th>
+              <th class="col-num">透明薪资 / 最高</th>
+              <th class="col-intent">B2B 采购意图</th>
+              <th class="col-tech">核心技术栈</th>
+              <th class="col-num col-pub">最新挂岗</th>
+            </tr>
+          </thead>
+          <tbody id="companies-tbody"></tbody>
+        </table>
+        <div class="table-footer" id="companies-footer"></div>
+      </div>
+
+      <div class="table-viewport" id="view-roles" hidden>
+        <div class="sample-disclaimer">
+          本表为源自全库 168,753 条在招岗位的精选 120 条样本（覆盖 82 家公司，平衡抽样高薪下限直投、B2B 采购意图与技术栈新增记录）。
+        </div>
+        <table class="data-table" id="roles-table">
+          <thead>
+            <tr>
+              <th class="col-role">岗位名称 / 部门</th>
+              <th class="col-company">企业 / 平台</th>
+              <th class="col-loc">地点 / 模式</th>
+              <th class="col-num">USD 折算年薪</th>
+              <th class="col-intent">触发标签 / 栈变化</th>
+              <th class="col-num">挂龄</th>
+              <th class="col-num">直投</th>
+            </tr>
+          </thead>
+          <tbody id="roles-tbody"></tbody>
+        </table>
+        <div class="table-footer" id="roles-footer"></div>
+      </div>
+
+      <div class="table-viewport" id="view-matrix" hidden>
+        <div class="sample-disclaimer">
+          横向展示当前筛选前 24 家高活跃企业 × 12 个核心技术信号，色阶深浅代表该公司在招岗位提及频次。点击表头或格内数字可筛选对应技术栈。
+        </div>
+        <div class="matrix-scroll" id="matrix-wrap"></div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-left">
+        <span>ATS/DELTA 实时情报终端</span>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <span>数据源: <code>ats_delta.sqlite3</code> 只读快照</span>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <span>零住宅代理 / 零登录 Cookie / 零邮箱 PII</span>
+      </div>
+      <div class="footer-right">
+        <span id="footer-delta-note">1,038 条岗位检出技术栈新增变化</span>
+        <button type="button" class="footer-action" id="footer-xcard-btn">打开 16:9 推文图卡</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- X @shbow77 16:9 Screenshot Focus Card Modal -->
+  <div class="modal-backdrop" id="xcard-modal" role="dialog" aria-modal="true" aria-labelledby="xcard-modal-title" hidden>
+    <div class="modal-chrome">
+      <div class="modal-toolbar">
+        <div class="modal-toolbar-left">
+          <span class="modal-heading" id="xcard-modal-title">X @shbow77 16:9 推文图卡模式</span>
+          <div class="segmented" id="xcard-angle-tabs" role="group" aria-label="图卡角度">
+            <button type="button" class="seg-btn is-active" data-angle="contrarian">Claude vs OpenAI · MCP vs Rust</button>
+            <button type="button" class="seg-btn" data-angle="stack">Top 12 技术栈穿透</button>
+            <button type="button" class="seg-btn" data-angle="comp">美元年薪结构</button>
+          </div>
+        </div>
+        <div class="modal-toolbar-right">
+          <div class="segmented" id="xcard-theme-toggle" role="group" aria-label="图卡配色">
+            <button type="button" class="seg-btn is-active" data-card-theme="obsidian">黑曜石</button>
+            <button type="button" class="seg-btn" data-card-theme="paper">宣纸</button>
+          </div>
+          <span class="modal-hint">Cmd+Shift+4 框选直发</span>
+          <button type="button" class="close-btn" id="close-xcard-btn" aria-label="关闭图卡弹窗">关闭</button>
+        </div>
+      </div>
+
+      <div class="xcard-stage">
+        <article class="xcard" id="xcard" data-card-theme="obsidian"></article>
+      </div>
+    </div>
+  </div>
+
+  <!-- Developer Ammo Drawer -->
+  <div class="drawer-backdrop" id="ammo-backdrop" hidden>
+    <aside class="drawer" id="ammo-drawer" role="dialog" aria-modal="true" aria-labelledby="ammo-title">
+      <div class="drawer-head">
+        <div>
+          <h2 id="ammo-title">开发者一键接入弹药</h2>
+          <p class="drawer-sub">以下配置源自仓库真实接口定义，点击即可复制使用。</p>
+        </div>
+        <button type="button" class="close-btn" id="close-ammo-btn" aria-label="关闭接入抽屉">关闭</button>
+      </div>
+
+      <div class="drawer-tabs" id="ammo-tabs" role="tablist">
+        <button type="button" role="tab" class="drawer-tab is-active" data-ammo="mcp">MCP 配置</button>
+        <button type="button" role="tab" class="drawer-tab" data-ammo="apify">Apify PPE JSON</button>
+        <button type="button" role="tab" class="drawer-tab" data-ammo="clay">Clay Webhook</button>
+      </div>
+
+      <div class="drawer-body" id="ammo-body"></div>
+    </aside>
+  </div>
+
+  <!-- Company Hiring Pulse Inspector Drawer -->
+  <div class="drawer-backdrop" id="company-backdrop" hidden>
+    <aside class="drawer" id="company-drawer" role="dialog" aria-modal="true" aria-labelledby="company-drawer-title">
+      <div class="drawer-head">
+        <div>
+          <h2 id="company-drawer-title">企业招聘脉搏</h2>
+          <p class="drawer-sub" id="company-drawer-sub">加载中...</p>
+        </div>
+        <button type="button" class="close-btn" id="close-company-btn" aria-label="关闭企业详情">关闭</button>
+      </div>
+      <div class="drawer-body" id="company-drawer-body"></div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

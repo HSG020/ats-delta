@@ -1,0 +1,21 @@
+# Local databases & large exports
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.jsonl
+*.parquet
+exports/
+logs/
+latest_ats_delta_brief.md
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets & OS junk
+.env
+.env.*
+.DS_Store
+Thumbs.db
