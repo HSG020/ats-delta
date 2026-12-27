@@ -1,0 +1,21 @@
+{
+    "actorSpecification": 1,
+    "name": "ats-delta-mcp",
+    "title": "ATS-Delta MCP Server — Live Tech Hiring, Salary & Tech-Stack Intelligence",
+    "description": "Zero-proxy Standby MCP server exposing live employer job boards, FX-normalized USD salary bands, tech-stack adoption rankings, and B2B hiring intent deltas across Greenhouse, Ashby, Lever, and SmartRecruiters.",
+    "version": "1.0",
+    "usesStandbyMode": true,
+    "meta": {
+        "templateId": "python-mcp-standby"
+    },
+    "dockerfile": "../Dockerfile",
+    "input": "./input_schema.json",
+    "readme": "../README.md",
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "fields": {},
+            "views": {}
+        }
+    }
+}

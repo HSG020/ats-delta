@@ -1,0 +1,16 @@
+{
+    "pricingModel": "PAY_PER_EVENT",
+    "currency": "USD",
+    "events": {
+        "tool-call": {
+            "eventTitle": "MCP Query Tool Call",
+            "eventDescription": "Single structured read query against the SQLite FTS5 ATS-Delta index (search_ats_jobs, get_tech_stack_ranking, get_company_hiring_pulse, or get_recent_delta_events). Hard-capped at 25 rows per call.",
+            "eventPriceUsd": 0.005
+        },
+        "live-company-sync": {
+            "eventTitle": "On-Demand Live ATS Board Sync",
+            "eventDescription": "Live, zero-proxy fetch and 6-field Delta diff of an employer's public ATS board (Greenhouse, Ashby, Lever, or SmartRecruiters) via sync_company_ats_live. Only charged when a valid board is synced or confirmed unchanged (304).",
+            "eventPriceUsd": 0.02
+        }
+    }
+}

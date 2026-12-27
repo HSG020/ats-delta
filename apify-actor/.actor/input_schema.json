@@ -1,0 +1,27 @@
+{
+    "title": "ATS-Delta MCP Server Configuration",
+    "description": "Optional startup settings for the ATS-Delta Standby MCP server. In Standby mode, AI agents interact directly over Streamable HTTP (/mcp) without requiring manual run input.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "prewarmCompanies": {
+            "title": "Pre-warm ATS Companies (Optional)",
+            "type": "array",
+            "description": "Optional list of 'ats:slug' entries (e.g. 'greenhouse:anthropic', 'ashby:linear') to fetch in the background on container startup.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": [
+                "greenhouse:anthropic",
+                "ashby:linear"
+            ]
+        },
+        "defaultLimit": {
+            "title": "Default Search Row Limit",
+            "type": "integer",
+            "description": "Default number of rows returned per MCP tool query (hard-capped at 25 to protect LLM context windows).",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 25
+        }
+    }
+}
