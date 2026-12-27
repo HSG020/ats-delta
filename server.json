@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.HSG020/ats-delta",
+  "title": "ATS/DELTA — Tech Hiring & Salary Intelligence MCP",
+  "description": "Zero-proxy stdio MCP querying 168K+ public tech jobs, salaries & stack diffs across 4 ATS boards.",
+  "version": "0.1.0",
+  "websiteUrl": "https://ats-delta-terminal.kanyewestbow.workers.dev",
+  "repository": {
+    "url": "https://github.com/HSG020/ats-delta",
+    "source": "github",
+    "id": "1512043311"
+  },
+  "packages": [
+    {
+      "registryType": "github",
+      "registryBaseUrl": "https://github.com",
+      "identifier": "HSG020/ats-delta",
+      "version": "0.1.0",
+      "runtimeHint": "python3",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "ats_delta_mcp_server.py",
+          "description": "Zero-dependency Python 3.10+ stdlib stdio MCP server entrypoint"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "ATS_DELTA_DB",
+          "description": "Path to the local SQLite ATS-Delta database (defaults to ./ats_delta.sqlite3 next to ats_delta_mcp_server.py)",
+          "format": "filepath",
+          "default": "./ats_delta.sqlite3",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}
