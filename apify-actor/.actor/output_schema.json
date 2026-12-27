@@ -1,0 +1,26 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "ATS-Delta MCP Server Output",
+    "description": "Standby HTTP MCP endpoint, health status URL, and structured dataset items for ATS-Delta live hiring, USD salary, and tech-stack intelligence.",
+    "type": "object",
+    "properties": {
+        "mcpEndpoint": {
+            "type": "string",
+            "title": "Standby MCP Endpoint (/mcp)",
+            "description": "Streamable HTTP MCP endpoint for Claude, Cursor, Windsurf, and AI agents.",
+            "template": "{{run.containerUrl}}/mcp"
+        },
+        "healthCheck": {
+            "type": "string",
+            "title": "Health Check (/health)",
+            "description": "JSON health and SQLite FTS5 status endpoint.",
+            "template": "{{run.containerUrl}}/health"
+        },
+        "datasetItems": {
+            "type": "string",
+            "title": "Dataset Items",
+            "description": "Structured job and Delta records written to the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}
